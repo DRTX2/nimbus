@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router";
 import { ApiError } from "@/shared/api/client";
 import { useSession } from "@/shared/auth/session";
 import { Button, Field } from "@/shared/ui/ui";
+import { ThemePicker } from "@/shared/ui/ThemePicker";
 import "./sign-in.css";
 
 export function SignInPage() {
@@ -47,7 +48,6 @@ export function SignInPage() {
           <span>DLQ</span>
         </div>
         <h1>Sign in to Nimbus</h1>
-        <p className="sign-in__lede">Watch your async pipelines, respond to incidents, and approve protected automations.</p>
         <form onSubmit={submit} noValidate>
           <Field label="API key or access token" hint="Your credential stays in this browser tab and is cleared when you close it." error={error ?? undefined}>
             <input
@@ -64,6 +64,7 @@ export function SignInPage() {
             {busy ? "Signing in…" : "Sign in"}
           </Button>
         </form>
+        <ThemePicker />
       </div>
     </main>
   );

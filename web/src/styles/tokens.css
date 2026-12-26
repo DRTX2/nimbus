@@ -2,33 +2,37 @@
  * Nimbus console tokens. A cool, low-glare surface for long on-call shifts;
  * color is reserved for pipeline state so a breach is the loudest thing on
  * screen.
+ *
+ * Day and Night follow the system unless the person picks one
+ * (html[data-theme]). Sage and Dusk are low-glare variants. Every pair is
+ * checked for WCAG AA in src/styles/tokens.test.ts.
  */
 :root {
   --font-sans: "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
 
-  --paper: #f4f6f9;
-  --surface: #ffffff;
-  --sunken: #eaeef4;
-  --ink: #1a2130;
-  --ink-muted: #58627a;
-  --line: #d6dce6;
-  --line-strong: #b5bfcf;
+  --paper: light-dark(#f4f6f9, #10151f);
+  --surface: light-dark(#ffffff, #171e2b);
+  --sunken: light-dark(#eaeef4, #0c1018);
+  --ink: light-dark(#1a2130, #e6ebf4);
+  --ink-muted: light-dark(#58627a, #98a3b8);
+  --line: light-dark(#d6dce6, #283246);
+  --line-strong: light-dark(#b5bfcf, #3a4760);
 
-  --queue: #2e5be6;
-  --queue-ink: #ffffff;
-  --queue-soft: #e3eafd;
-  --ok: #1d8558;
-  --ok-soft: #dcf1e7;
-  --warn: #9a5a00;
-  --warn-soft: #fbecd4;
-  --critical: #c2333b;
-  --critical-soft: #fadfe0;
-  --focus: #2e5be6;
+  --queue: light-dark(#2e5be6, #6f8fff);
+  --queue-ink: light-dark(#ffffff, #0c1018);
+  --queue-soft: light-dark(#e3eafd, #1d2a4d);
+  --ok: light-dark(#17704a, #4cc28c);
+  --ok-soft: light-dark(#dcf1e7, #133526);
+  --warn: light-dark(#9a5a00, #e7a33a);
+  --warn-soft: light-dark(#fbecd4, #3a2a10);
+  --critical: light-dark(#b02a34, #f0676e);
+  --critical-soft: light-dark(#fadfe0, #3d1a1d);
+  --focus: light-dark(#2e5be6, #8ea7ff);
 
   --radius-control: 6px;
   --radius-panel: 10px;
-  --shadow-raised: 0 1px 2px rgb(26 33 48 / 8%), 0 4px 16px rgb(26 33 48 / 6%);
+  --shadow-raised: 0 1px 2px light-dark(rgb(26 33 48 / 8%), rgb(0 0 0 / 40%)), 0 4px 16px light-dark(rgb(26 33 48 / 6%), rgb(0 0 0 / 30%));
 
   /* Scale follows a 1.2 ratio from a 15px body. */
   --text-xs: 0.75rem;
@@ -47,29 +51,55 @@
   --space-6: 32px;
   --space-7: 48px;
 
+  color-scheme: light dark;
+}
+
+:root[data-theme="day"] {
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #10151f;
-    --surface: #171e2b;
-    --sunken: #0c1018;
-    --ink: #e6ebf4;
-    --ink-muted: #98a3b8;
-    --line: #283246;
-    --line-strong: #3a4760;
-    --queue: #6f8fff;
-    --queue-ink: #0c1018;
-    --queue-soft: #1d2a4d;
-    --ok: #4cc28c;
-    --ok-soft: #133526;
-    --warn: #e7a33a;
-    --warn-soft: #3a2a10;
-    --critical: #f0676e;
-    --critical-soft: #3d1a1d;
-    --focus: #8ea7ff;
-    --shadow-raised: 0 1px 2px rgb(0 0 0 / 40%), 0 6px 20px rgb(0 0 0 / 30%);
-    color-scheme: dark;
-  }
+:root[data-theme="night"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="sage"] {
+  color-scheme: light;
+  --paper: #dee5e1;
+  --surface: #eaefeb;
+  --sunken: #d1dbd6;
+  --ink: #1e2a33;
+  --ink-muted: #43525e;
+  --line: #bcc8c3;
+  --line-strong: #8a9b95;
+  --queue: #274b9e;
+  --queue-ink: #f3f6f4;
+  --queue-soft: #cfdaea;
+  --ok: #1a5a3d;
+  --ok-soft: #cde2d4;
+  --warn: #6b4000;
+  --warn-soft: #ecdcbc;
+  --critical: #912731;
+  --critical-soft: #eed2d0;
+  --focus: #274b9e;
+}
+
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --paper: #2a2d38;
+  --surface: #343846;
+  --sunken: #232631;
+  --ink: #dfe1e9;
+  --ink-muted: #b3b8c7;
+  --line: #484d5e;
+  --line-strong: #6b7186;
+  --queue: #a9bcf5;
+  --queue-ink: #1f2330;
+  --queue-soft: #414a68;
+  --ok: #93d1ae;
+  --ok-soft: #33493f;
+  --warn: #e8c083;
+  --warn-soft: #4d4230;
+  --critical: #f2a5a9;
+  --critical-soft: #553a41;
+  --focus: #a9bcf5;
 }

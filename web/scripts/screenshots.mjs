@@ -61,7 +61,7 @@ const { items: incidents } = await call("GET", "/v1/incidents");
 const billingIncident = incidents.find((incident) => incident.pipelineId === billing.id);
 
 await mkdir(out, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: "dark" });
 await page.goto(baseURL + "/app/sign-in");
 await page.getByLabel("API key or access token").fill(token);

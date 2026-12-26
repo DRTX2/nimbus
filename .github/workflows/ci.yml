@@ -35,7 +35,15 @@ jobs:
         with:
           context: .
           push: false
+          load: true
           tags: nimbus:${{ github.sha }}
+      # The repository scan (security.yml) cannot see the Go release compiled into the binary.
+      - name: Scan container
+        run: >-
+          docker run --rm
+          -v /var/run/docker.sock:/var/run/docker.sock
+          aquasec/trivy@sha256:a22415a38938a56c379387a8163fcb0ce38b10ace73e593475d3658d578b2436
+          image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 nimbus:${{ github.sha }}
 
   postgres-acceptance:
     runs-on: ubuntu-latest

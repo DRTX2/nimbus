@@ -1,0 +1,40 @@
+.themes {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.themes label {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+}
+
+.themes input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.themes span {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.themes input:checked + span {
+  outline: 2px solid var(--queue);
+  outline-offset: 2px;
+}
+
+.themes input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}

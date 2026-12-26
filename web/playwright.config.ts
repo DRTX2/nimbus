@@ -23,6 +23,8 @@ export default defineConfig({
     baseURL,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
+    // Reuse an installed Chrome: CHROME_PATH=/usr/bin/google-chrome-stable
+    launchOptions: process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {},
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },

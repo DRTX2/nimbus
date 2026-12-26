@@ -6,13 +6,17 @@ import { formatCount, formatDuration, formatPercent } from "@/shared/lib/format"
 import { EmptyState, ErrorNotice, Loading, PageHeader, Panel } from "@/shared/ui/ui";
 
 export function OverviewPage() {
-  const { principal, can } = useSession();
+  const { can } = useSession();
   const analytics = useAnalytics();
   const incidents = useIncidents("active");
+  const open = incidents.data?.length ?? 0;
 
   return (
     <>
-      <PageHeader title={`Hello, ${principal?.name ?? "there"}`} description="What changed in your pipelines and automations over the last 24 hours." />
+      <PageHeader
+        title={!incidents.data ? "Overview" : open === 0 ? "All pipelines are healthy" : `${open} open ${open === 1 ? "incident" : "incidents"}`}
+        description="Your pipelines and automations over the last 24 hours."
+      />
 
       <Panel title="Needs attention" actions={<Link to="/incidents">All incidents</Link>}>
         {incidents.isPending ? (
@@ -20,8 +24,8 @@ export function OverviewPage() {
         ) : incidents.isError ? (
           <ErrorNotice error={incidents.error} onRetry={() => void incidents.refetch()} />
         ) : incidents.data.length === 0 ? (
-          <EmptyState title="All pipelines are healthy">
-            No open incidents. {can("pipeline:write") ? <Link to="/pipelines">Add a pipeline</Link> : null}
+          <EmptyState title="Nothing to respond to">
+            {can("pipeline:write") ? <Link to="/pipelines">Add a pipeline</Link> : null}
           </EmptyState>
         ) : (
           <IncidentTable incidents={incidents.data} />

@@ -42,6 +42,11 @@ describeFeature(feature, ({ Background, Scenario, AfterEachScenario }) => {
     And('the "Dead letters" stage is not implicated', () => {
       expect(screen.getByRole("listitem", { name: "Dead letters" })).toBeInTheDocument();
     });
+    And("the backlog is shown against its limit", () => {
+      const queue = screen.getByRole("listitem", { name: "Queue, implicated" });
+      expect(queue).toHaveTextContent("Waiting900limit 100");
+      expect(queue.querySelectorAll(".strip__gauge--over")).toHaveLength(2);
+    });
   });
 
   Scenario("An operator acknowledges the incident", ({ Given, When, And, Then }) => {

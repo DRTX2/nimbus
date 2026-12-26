@@ -10,6 +10,7 @@ Feature: Incident response in the dashboard
     When I open the incident
     Then the "Queue" and "Consumer" stages are implicated
     And the "Dead letters" stage is not implicated
+    And the backlog is shown against its limit
 
   Scenario: An operator acknowledges the incident
     Given I am signed in as "owner"

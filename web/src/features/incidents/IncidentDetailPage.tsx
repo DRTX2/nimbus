@@ -39,7 +39,7 @@ export function IncidentDetailPage() {
     <>
       <PageHeader
         title={humanize(data.detector)}
-        description={`${data.pipelineName ?? "Pipeline"} · opened ${formatAbsolute(data.openedAt)}`}
+        description={`${data.pipelineName ?? "Pipeline"}, opened ${formatAbsolute(data.openedAt)}`}
         actions={
           <>
             <StatusBadge status={data.severity} />
@@ -59,6 +59,7 @@ export function IncidentDetailPage() {
             metrics={evidence}
             detector={data.detector}
             severity={data.severity}
+            limits={{ backlog: pipeline.data.backlogThreshold, ageSeconds: pipeline.data.ageThresholdSeconds }}
           />
         ) : (
           <Loading label="Loading pipeline" />

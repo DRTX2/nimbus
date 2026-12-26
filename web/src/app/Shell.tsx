@@ -2,6 +2,7 @@ import { NavLink, Outlet } from "react-router";
 import { useApprovals, useIncidents } from "@/shared/api/queries";
 import { useSession } from "@/shared/auth/session";
 import { Button, humanize } from "@/shared/ui/ui";
+import { ThemePicker } from "@/shared/ui/ThemePicker";
 import "./shell.css";
 
 type NavItem = { to: string; label: string; permission: string; count?: number };
@@ -78,6 +79,7 @@ export function Shell() {
           <div className="rail__principal">
             <p className="rail__name">{principal.name}</p>
             <p className="rail__role">{humanize(principal.role)}</p>
+            <ThemePicker />
             <Button variant="quiet" onClick={signOut}>
               Sign out
             </Button>
