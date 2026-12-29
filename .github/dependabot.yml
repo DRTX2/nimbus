@@ -1,24 +1,25 @@
+# One grouped pull request per ecosystem a month. Major versions are upgraded by hand: they usually need code changes.
 version: 2
 updates:
   - package-ecosystem: gomod
     directory: /
-    schedule:
-      interval: weekly
-    groups:
-      go-minor-patch:
-        update-types: [minor, patch]
+    schedule: { interval: monthly }
+    groups: { all: { patterns: ['*'] } }
+    ignore: [{ dependency-name: '*', update-types: ['version-update:semver-major'] }]
+
   - package-ecosystem: docker
     directory: /
-    schedule:
-      interval: weekly
+    schedule: { interval: monthly }
+    groups: { all: { patterns: ['*'] } }
+    ignore: [{ dependency-name: '*', update-types: ['version-update:semver-major'] }]
+
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
+    schedule: { interval: monthly }
+    groups: { all: { patterns: ['*'] } }
+
   - package-ecosystem: npm
     directory: /web
-    schedule:
-      interval: weekly
-    groups:
-      web-minor-patch:
-        update-types: [minor, patch]
+    schedule: { interval: monthly }
+    groups: { all: { patterns: ['*'] } }
+    ignore: [{ dependency-name: '*', update-types: ['version-update:semver-major'] }]
